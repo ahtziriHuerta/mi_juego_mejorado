@@ -40,6 +40,7 @@ theme_override_font_sizes/font_size = 60
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="."]
+process_mode = 3
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -71,6 +72,56 @@ layout_mode = 2
 texture = ExtResource("3_wl2yt")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="PauseLabel" type="Label" parent="."]
+process_mode = 3
+visible = false
+offset_left = 102.0
+offset_top = 325.0
+offset_right = 396.0
+offset_bottom = 387.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="GameOverPanel" type="ColorRect" parent="."]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="GameOverPanel"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 478.0
+offset_bottom = 724.0
+
+[node name="MessageLabel" type="Label" parent="GameOverPanel"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 291.0
+offset_right = 355.0
+offset_bottom = 333.0
+theme_override_font_sizes/font_size = 28
+text = "¡FIN DEL JUEGO!"
+
+[node name="FinalScoreLabel" type="Label" parent="GameOverPanel"]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 356.0
+offset_right = 300.0
+offset_bottom = 396.0
+theme_override_font_sizes/font_size = 27
+text = "Puntos: 0"
+
+[node name="RestartLabel" type="Label" parent="GameOverPanel"]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 432.0
+offset_right = 370.0
+offset_bottom = 458.0
+text = "Presiona 'Start' para iniciar"
 
 [connection signal="pressed" from="StartButton" to="." method="_on_StartButton_pressed"]
 [connection signal="timeout" from="MessageTimer" to="." method="_on_MessageTimer_timeout"]

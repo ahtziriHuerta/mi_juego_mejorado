@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bu5pafqvqxvaf"]
+
+[ext_resource type="Script" uid="uid://ohe71eec30sh" path="res://PowerUp.gd" id="1_alld5"]
+[ext_resource type="Texture2D" uid="uid://blwm36a86sei0" path="res://art/Diseño sin título.png" id="2_v66jx"]
+[ext_resource type="AudioStream" uid="uid://drg0nuvxe35bk" path="res://art/curacion.mp3" id="3_qcgc4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j6uac"]
+radius = 24.0
+height = 48.0
+
+[node name="PowerUp" type="Area2D" unique_id=355587584]
+process_mode = 1
+collision_layer = 4
+script = ExtResource("1_alld5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=325797589]
+position = Vector2(-1, 0)
+scale = Vector2(0.550781, 0.421875)
+texture = ExtResource("2_v66jx")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1574533184]
+position = Vector2(-3.8147e-06, -0.999999)
+scale = Vector2(0.9, 0.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=805940579]
+position = Vector2(-3, -3)
+shape = SubResource("CapsuleShape2D_j6uac")
+
+[node name="HealSound" type="AudioStreamPlayer2D" parent="." unique_id=1097566034]
+stream = ExtResource("3_qcgc4")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

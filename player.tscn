@@ -1,7 +1,8 @@
-[gd_scene load_steps=57 format=3 uid="uid://bwhlkliwp13p4"]
+[gd_scene format=3 uid="uid://bwhlkliwp13p4"]
 
-[ext_resource type="Script" path="res://player.gd" id="1"]
+[ext_resource type="Script" uid="uid://6s0lxctks3qn" path="res://player.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cj0iixeof6snl" path="res://art/Mushroom-Run.png" id="2_erlgn"]
+[ext_resource type="PackedScene" uid="uid://13opc6a5ygxq" path="res://projectile.tscn" id="2_m4wuc"]
 [ext_resource type="Texture2D" uid="uid://y2kd12s654ox" path="res://art/Mushroom-Attack.png" id="2_tus0v"]
 [ext_resource type="Texture2D" uid="uid://dcq0a60pcyo31" path="res://art/Mushroom-Idle.png" id="3_8yi46"]
 [ext_resource type="Texture2D" uid="uid://gro7b7jxuivl" path="res://art/Mushroom-Die.png" id="3_q002q"]
@@ -66,10 +67,6 @@ region = Rect2(1040, 0, 80, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_bqg42"]
 atlas = ExtResource("3_q002q")
 region = Rect2(1120, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l06n4"]
-atlas = ExtResource("2_tus0v")
-region = Rect2(160, 0, 80, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qufoj"]
 atlas = ExtResource("2_tus0v")
@@ -233,9 +230,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l06n4")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_qufoj")
 }, {
 "duration": 1.0,
@@ -338,7 +332,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="2"]
 radius = 16.0
-height = 56.0
+height = 52.0
 
 [sub_resource type="Gradient" id="3"]
 colors = PackedColorArray(1, 1, 1, 0.501961, 1, 1, 1, 0)
@@ -358,25 +352,38 @@ gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("6")
 color_ramp = SubResource("4")
 
-[node name="Player" type="Area2D"]
-z_index = 10
-script = ExtResource("1")
+[sub_resource type="Gradient" id="Gradient_6yfxu"]
+offsets = PackedFloat32Array(0, 0.31457, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.0860927, 0.0860927, 0.0860927, 1, 1, 1, 1, 1)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Player" type="Area2D" unique_id=924380748]
+process_mode = 1
+z_index = 10
+collision_mask = 3
+script = ExtResource("1")
+projectile_scene = ExtResource("2_m4wuc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=670582129]
 position = Vector2(6, -25)
 scale = Vector2(1.59687, 1.89062)
 sprite_frames = SubResource("1")
-animation = &"left"
+animation = &"up"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=304296759]
 position = Vector2(6, 3)
 shape = SubResource("2")
 
-[node name="Trail" type="GPUParticles2D" parent="."]
+[node name="Trail" type="GPUParticles2D" parent="." unique_id=593783433]
 z_index = -1
 amount = 10
-process_material = SubResource("7")
 speed_scale = 2.0
+process_material = SubResource("7")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="ShootParticles" type="CPUParticles2D" parent="." unique_id=1307147141]
+lifetime = 0.2
+fixed_fps = 1
+color = Color(0.729412, 0.317647, 0.0196078, 1)
+color_ramp = SubResource("Gradient_6yfxu")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

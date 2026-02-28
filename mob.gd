@@ -1,11 +1,20 @@
-extends RigidBody2D
+extends Area2D
 
+@export var speed = 250
+
+func _process(delta):
+	position.x -= speed * delta
+	
 func _ready():
-	var mob_types = Array($AnimatedSprite2D.sprite_frames.get_animation_names())
-	$AnimatedSprite2D.animation = mob_types.pick_random()
+	var animations = ["swim", "walk", "hurt"]
+	$AnimatedSprite2D.animation = animations.pick_random()
 	$AnimatedSprite2D.play()
-	add_to_group("mobs")
 
+func _on_area_entered(area, _extra = null):
 
-func _on_visible_on_screen_notifier_2d_screen_exited():
-	queue_free()
+	if area.is_in_group("bullets"):
+		area.queue_free()   # destruye bala
+		queue_free()        # destruye enemigo
+
+	if area.is_in_group("player"):
+		area.emit_signal("player_died")

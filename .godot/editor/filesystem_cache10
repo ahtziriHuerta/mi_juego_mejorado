@@ -1,0 +1,49 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1772266459
+BigMob.gd::GDScript::1540732255811615214::1772265338::0::1::::<>Area2D<><>0<>0<><>::
+BigMob.tscn::PackedScene::3820928958355540690::1772263795::0::1::::<><><>0<>0<><>::res://BigMob.gd<>uid://dkgof4jsmviq::::res://art/Left - Attacking.png<>uid://b30bxs78ohpb5::::res://art/Copia de Left - Running.png<>uid://w2suemfvbh13::::res://art/Copia de Left - Attacking.png
+Captura de pantalla 2026-02-27 a la(s) 2.27.17 p.m..png::CompressedTexture2D::8333834634411791737::1772224045::1772224066::1::::<><><>0<>0<>c2369b2808076c58588f03ba2ea79df1<>res://.godot/imported/Captura de pantalla 2026-02-27 a la(s) 2.27.17 p.m..png-a06136ddd731124f9ee5300c9ef24fd5.ctex::
+export_presets.cfg::TextFile::-1::1772265991::0::1::::<><><>0<>0<><>::
+hud.gd::GDScript::194471105334324705::1772265157::0::1::::<>CanvasLayer<><>0<>0<><>::
+hud.tscn::PackedScene::1084386969184211499::1772257998::0::1::::<><><>0<>0<><>::res://hud.gd<>uid://bgv586r20ps8e::::res://fonts/Xolonium-Regular.ttf<>uid://blwm36a86sei0::::res://art/Diseño sin título.png
+main.gd::GDScript::6854943129266487135::1772262428::0::1::::<>Node<><>0<>0<><>::
+main.tscn::PackedScene::1546946914707874702::1772265779::0::1::::<><><>0<>0<><>::uid://c4wt6ace7hycd::::res://main.gd<>uid://cao351pllxqpa::::res://mob.tscn<>uid://bu5pafqvqxvaf::::res://power_up.tscn<>uid://bwhlkliwp13p4::::res://player.tscn<>uid://ppjxvmm1dvip::::res://hud.tscn<>uid://sgfduhhw4pno::::res://art/House In a Forest Loop.ogg<>uid://blwm36a86sei0::::res://art/Diseño sin título.png<>uid://td2mgko63p61::::res://art/gameover.wav<>uid://c504ud3bibe1d::::res://art/sky bridge.png
+mob.gd::GDScript::6489762662277065615::1772265275::0::1::::<>Area2D<><>0<>0<><>::
+mob.tscn::PackedScene::4803497694852229190::1772258108::0::1::::<><><>0<>0<><>::res://mob.gd<>uid://tirgigj7ximb::::res://art/Copia de Left - Attacking 2.png<>uid://ccgl424sss6gt::::res://art/Left - Idle Blinking.png<>uid://cagvyywliu51q::::res://art/Left - Hurt.png<>uid://bslhrk3ft0ri6::::res://art/Left - Running.png
+player.gd::GDScript::2214551732908234285::1772264625::0::1::::<>Area2D<><>0<>0<><>::
+player.tscn::PackedScene::3945712224003678091::1772265459::0::1::::<><><>0<>0<><>::uid://6s0lxctks3qn::::res://player.gd<>uid://cj0iixeof6snl::::res://art/Mushroom-Run.png<>uid://13opc6a5ygxq::::res://projectile.tscn<>uid://y2kd12s654ox::::res://art/Mushroom-Attack.png<>uid://dcq0a60pcyo31::::res://art/Mushroom-Idle.png<>uid://gro7b7jxuivl::::res://art/Mushroom-Die.png<>uid://lluyi53cblhn::::res://art/Mushroom-Hit.png
+PowerUp.gd::GDScript::997395840558760143::1772265308::0::1::::<>Area2D<><>0<>0<><>::
+power_up.tscn::PackedScene::3853039932277113905::1772265980::0::1::::<><><>0<>0<><>::uid://ohe71eec30sh::::res://PowerUp.gd<>uid://blwm36a86sei0::::res://art/Diseño sin título.png<>uid://drg0nuvxe35bk::::res://art/curacion.mp3
+projectile.gd::GDScript::1181492320022270244::1772265275::0::1::::<>Area2D<><>0<>0<><>::
+projectile.tscn::PackedScene::1883589489486497942::1772263795::0::1::::<><><>0<>0<><>::res://projectile.gd<>uid://c51swbeooo85w::::res://art/bullet.png
+README.md::TextFile::-1::1772243877::0::1::::<><><>0<>0<><>::
+Sprite2D.gd::GDScript::4600611318457306179::1772224371::0::1::::<>Area2D<><>0<>0<><>::
+::res://art/::1772259471
+1.png::CompressedTexture2D::4134023983675342544::1771962544::1771962544::1::::<><><>0<>0<>da86a495dfcbb8b2847cc59dab085cf9<>res://.godot/imported/1.png-fe1ed1a36ad9b051f527e9f0509447fb.ctex::
+2.png::CompressedTexture2D::3808648482608970513::1771962554::1771962554::1::::<><><>0<>0<>cc9a577b21116b0b0c8e19bc2582f644<>res://.godot/imported/2.png-4b2422980aaed4755f0fc097310a5a63.ctex::
+3.png::CompressedTexture2D::6692618671166753990::1771962560::1771962560::1::::<><><>0<>0<>67ddd3cd73053835bf9ab26888d25628<>res://.godot/imported/3.png-76f177c8bf471ec439fac95a386bc56b.ctex::
+bullet.png::CompressedTexture2D::6933312750826393766::1772226767::1772226777::1::::<><><>0<>0<>fd76d7580ef73d1693f739f36b2e9e73<>res://.godot/imported/bullet.png-7adc94fbe6e31c193382926bba42bd83.ctex::
+Copia de Left - Attacking 2.png::CompressedTexture2D::1351146384703775633::1756441395::1772220374::1::::<><><>0<>0<>e48c0d18e1ab8bca5536190ee1f051aa<>res://.godot/imported/Copia de Left - Attacking 2.png-042801c0954634c4413641a7bb1dcfa5.ctex::
+Copia de Left - Attacking.png::CompressedTexture2D::1601021610030562724::1758944593::1772241981::1::::<><><>0<>0<>739e3f6fff47d28e08518af386c07dfc<>res://.godot/imported/Copia de Left - Attacking.png-1aad805c8e0674f341954ff4aa688817.ctex::
+Copia de Left - Running.png::CompressedTexture2D::4403420536034495412::1758944581::1772241982::1::::<><><>0<>0<>50ac3eda7f60c88d2dd3ecd07e5ad7da<>res://.godot/imported/Copia de Left - Running.png-95e3164058b7d65c4f6c1889d3fad5b7.ctex::
+Copia de Right - Running 2.png::CompressedTexture2D::6356512741829599051::1756441208::1772220316::1::::<><><>0<>0<>9ff52010d6b5aacd19d51adfe3aaf42a<>res://.godot/imported/Copia de Right - Running 2.png-81fa7a701ffe7e4626ff2930635a8ca4.ctex::
+corazon.png::CompressedTexture2D::217772901046820597::1771986616::1772044036::1::::<><><>0<>0<>e3f99ba1190569622235692c87eac693<>res://.godot/imported/corazon.png-a64e80254f915fc22302968020cc7e57.ctex::
+curacion.mp3::AudioStreamMP3::8366400883549528548::1772259427::1772259471::1::::<><><>0<>0<>784708c76d901b2b91044a8e46535c1a<>res://.godot/imported/curacion.mp3-53c44c5ed156f579cd33bee05860f2b4.mp3str::
+Diseño sin título.png::CompressedTexture2D::3204694510208669273::1771986853::1772044039::1::::<><><>0<>0<>3429d4fe3554d348f2194eec162769e7<>res://.godot/imported/Diseño sin título.png-e7144ca7d8c0cd92a7997b35c1e50889.ctex::
+gameover.wav::AudioStreamWAV::1341442281983134212::1771695109::1771695129::1::::<><><>0<>0<>8767db3001324a11759fea0ea3b2bb0c<>res://.godot/imported/gameover.wav-98c95c744b35280048c2bd093cf8a356.sample::
+House In a Forest Loop.ogg::AudioStreamOggVorbis::1276095455983727340::1771695109::1771695129::1::::<><><>0<>0<>224ca132849b3bb594684cae6b30bd1d<>res://.godot/imported/House In a Forest Loop.ogg-1a6a72ae843ad792b7039931227e8d50.oggvorbisstr::
+Left - Attacking.png::CompressedTexture2D::231599919375510100::1756372612::1772220007::1::::<><><>0<>0<>2d3ee8af25cc14c441ac4a868c2272b6<>res://.godot/imported/Left - Attacking.png-82e65e38066de74cfb02e04872740f35.ctex::
+Left - Hurt.png::CompressedTexture2D::4786546844869776636::1756441412::1772246893::1::::<><><>0<>0<>0e681c9551757b602ca021a14ff58225<>res://.godot/imported/Left - Hurt.png-dea8155b96240ccfcc5a39d33f979af5.ctex::
+Left - Idle Blinking.png::CompressedTexture2D::4926326459902715787::1756441323::1772246893::1::::<><><>0<>0<>e817a42a5091831f5d2c0b9ae5c76679<>res://.godot/imported/Left - Idle Blinking.png-d35176d09da842e27d5a56fc09f0c345.ctex::
+Left - Running.png::CompressedTexture2D::3672983970659685131::1756441376::1772220007::1::::<><><>0<>0<>87faa790d82f95699012327741b9a182<>res://.godot/imported/Left - Running.png-9430321c3632cda501efffa6f2015260.ctex::
+Mushroom-Attack.png::CompressedTexture2D::1740884382159070663::1771959247::1771959247::1::::<><><>0<>0<>5be74bf9d60c5a2836dd957548d51268<>res://.godot/imported/Mushroom-Attack.png-3c54f7a102251a2411bb2e1b0ed88aff.ctex::
+Mushroom-Die.png::CompressedTexture2D::457134769348439717::1771959178::1771959142::1::::<><><>0<>0<>a532bb668180324dd3310788b93b1a2c<>res://.godot/imported/Mushroom-Die.png-975ce70c606078314382c54e94c11b80.ctex::
+Mushroom-Hit.png::CompressedTexture2D::796043102027910991::1771959192::1771959192::1::::<><><>0<>0<>ba520124523cbaddf671c3b600039365<>res://.godot/imported/Mushroom-Hit.png-1f85a1e5a2e9358152238fcd2191921c.ctex::
+Mushroom-Idle.png::CompressedTexture2D::7334189374768615306::1771959205::1771958910::1::::<><><>0<>0<>cc4f8cf0ba3d870a296b8bbeea074ca5<>res://.godot/imported/Mushroom-Idle.png-66f38eff6768cecd19d3e1cd33e140e3.ctex::
+Mushroom-Run.png::CompressedTexture2D::5456651641133647125::1771959211::1771957123::1::::<><><>0<>0<>af1256c1ee0a726e63b3573032c4ca07<>res://.godot/imported/Mushroom-Run.png-d4f06b2fd64d9bda295f7d9683ab8aa7.ctex::
+Mushroom-Stun.png::CompressedTexture2D::4429997562413268628::1771959199::1771959199::1::::<><><>0<>0<>b2be07ec1b4b0b2a5572e856b7ae3c0d<>res://.godot/imported/Mushroom-Stun.png-dcf8715774ef8820e23159c1e0562666.ctex::
+sky bridge.png::CompressedTexture2D::6931912829927738415::1680549428::1772221555::1::::<><><>0<>0<>70653381ebedd321f497658ce0d0f831<>res://.godot/imported/sky bridge.png-7eae747a86733ec471f5ddaa4f0ab53f.ctex::
+::res://fonts/::1771695129
+FONTLOG.txt::TextFile::-1::1771695109::0::1::::<><><>0<>0<><>::
+LICENSE.txt::TextFile::-1::1771695109::0::1::::<><><>0<>0<><>::
+Xolonium-Regular.ttf::FontFile::2852787775084712022::1771695109::1771695129::1::::<><><>0<>0<>260687b3a8f6935b6482c8fa29d2f6aa<>res://.godot/imported/Xolonium-Regular.ttf-bc2981e3069cff4c34dd7c8e2bb73fba.fontdata::

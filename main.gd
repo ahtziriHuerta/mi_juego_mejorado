@@ -1,81 +1,111 @@
 extends Node
 
 @export var mob_scene: PackedScene
-var score
-var lives = 3
+@export var powerup_scene: PackedScene
 
-#func game_over():
-#	$ScoreTimer.stop()
-#	$MobTimer.stop()
-#	$HUD.show_game_over()
-#	$Music.stop()
-#	$DeathSound.play()
+var score = 0
+var lives = 4
+
+
+# -------------------------------------------------
+# READY
+# -------------------------------------------------
+func _ready():
+	# Esto permite que este script siga ejecutándose aunque el resto del juego esté quieto
+	process_mode = Node.PROCESS_MODE_ALWAYS 
+	$Player.player_died.connect(_on_player_died)
+	
+	
+
+func _on_hud_start_game():
+	print("START PRESIONADO")
+	new_game()
+
+# -------------------------------- -----------------
+# NUEVO JUEGO
+# -------------------------------------------------
+func new_game():
+	
+	get_tree().call_group("mobs", "queue_free")
+	get_tree().paused = false
+	$HUD/PauseLabel.hide()
+	$HUD.hide_message()   
+	$PowerUpTimer.start()
+
+	score = 0
+	lives = 4
+	$HUD.update_lives(lives)
+	$HUD.update_score(score)
+	
+
+	$Music.play()
+	$Player.start($StartPosition.position)
+	$StartTimer.start(1.0)
+	
+
+
+# -------------------------------------------------
+# GAME OVER
+# -------------------------------------------------
 
 func game_over():
 	$ScoreTimer.stop()
 	$MobTimer.stop()
-	$DeathSound.play()
 	$Music.stop()
-	await get_tree().create_timer(2.0).timeout
-	new_game()
+	$DeathSound.play()
 	
+	# Llamamos a la nueva pantalla del HUD pasando el score actual
+	$HUD.show_game_over(score)
+	get_tree().call_group("powerups", "queue_free")
+	$PowerUpTimer.stop()
+	get_tree().paused = true
 
 
-func new_game():
-	score = 0
-	lives = 3
-
-	$HUD.update_score(score)
-	$HUD.update_lives(lives)
-	$Music.play()
-	$Player.start($StartPosition.position)
-	$StartTimer.start()
-	
-
-
+# -------------------------------------------------
+# SPAWN DE ENEMIGOS
+# -------------------------------------------------
 func _on_MobTimer_timeout():
-	# Create a new instance of the Mob scene.
-	var mob = mob_scene.instantiate()
 
-	# Choose a random location on Path2D.
-	var mob_spawn_location = get_node(^"MobPath/MobSpawnLocation")
-	mob_spawn_location.progress_ratio = randf()
+	var scene
 
-	# Set the mob's position to a random location.
-	mob.position = mob_spawn_location.position
+	# BigMob aparece poco (1 de cada 8)
+	if randi() % 8 == 0:
+		scene = preload("res://BigMob.tscn")
+	else:
+		scene = preload("res://mob.tscn")
 
-	# Set the mob's direction perpendicular to the path direction.
-	var direction = mob_spawn_location.rotation + PI / 2
+	var mob = scene.instantiate()
 
-	# Add some randomness to the direction.
-	direction += randf_range(-PI / 4, PI / 4)
-	mob.rotation = direction
+	var screen_size = get_viewport().get_visible_rect().size
+	var min_y = screen_size.y * 0.35
+	var max_y = screen_size.y * 0.85
 
-	# Choose the velocity for the mob.
-	var velocity = Vector2(randf_range(150.0, 250.0), 0.0)
-	mob.linear_velocity = velocity.rotated(direction)
+	var y = randf_range(min_y, max_y)
 
-	# Spawn the mob by adding it to the Main scene.
+	mob.position = Vector2(screen_size.x + 100, y)
 	add_child(mob)
 
 
+# -------------------------------------------------
+# SCORE
+# -------------------------------------------------
 func _on_ScoreTimer_timeout():
 	score += 1
 	$HUD.update_score(score)
 
-
-func _on_StartTimer_timeout():
+func _on_start_timer_timeout():
+	print("START TIMER OK")
 	$MobTimer.start()
 	$ScoreTimer.start()
 
-func _ready():
-	$Player.player_died.connect(_on_player_died)
 
+
+
+# -------------------------------------------------
+# SISTEMA DE VIDAS
+# -------------------------------------------------
 func _on_player_died():
-	print("VIDA PERDIDA")
 	lives -= 1
-	print("VIDAS:", lives)
-
 	$HUD.update_lives(lives)
 
 	if lives <= 0:
@@ -84,5 +114,38 @@ func _on_player_died():
 		$Player.start($StartPosition.position)
 
 
+# -------------------------------------------------
+# PAUSA
+# -------------------------------------------------
+func _input(event):
+	if event.is_action_pressed("pause_game"):
+		toggle_pause()
 
+func toggle_pause():
+	# Invertimos el estado de pausa del motor
+	get_tree().paused = !get_tree().paused
 	
+	# Si está pausado, mostramos el label. Si no, lo ocultamos.
+	if get_tree().paused:
+		$HUD/PauseLabel.show()
+	else:
+		$HUD/PauseLabel.hide()
+
+
+func _on_player_health_boost():
+	if lives < 4:
+		lives += 1
+		$HUD.update_lives(lives)
+		print("Vida recuperada en Main")
+
+
+func _on_power_up_timer_timeout():
+	var p_up = powerup_scene.instantiate()
+	
+	# CAMBIO TEMPORAL: Forzamos a que siempre sea vida para probar
+	p_up.type = "life" 
+	
+	var screen_size = get_viewport().get_visible_rect().size
+	var y = randf_range(screen_size.y * 0.35, screen_size.y * 0.85)
+	p_up.position = Vector2(screen_size.x + 50, y)
+	add_child(p_up)

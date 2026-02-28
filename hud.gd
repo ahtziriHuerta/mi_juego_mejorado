@@ -1,5 +1,4 @@
 extends CanvasLayer
-
 signal start_game
 
 func show_message(text):
@@ -7,20 +6,15 @@ func show_message(text):
 	$MessageLabel.show()
 	$MessageTimer.start()
 
-func show_game_over():
-	show_message("Game Over")
-	await $MessageTimer.timeout
-	$MessageLabel.text = "Vuelve a\nintentarlo"
-	$MessageLabel.show()
-	await get_tree().create_timer(1.0).timeout
-	$StartButton.show()
+
 
 
 func update_score(score):
 	$ScoreLabel.text = str(score)
 
 
-func _on_StartButton_pressed():
+func _on_StartButton_pressed(_extra = null):
+	$GameOverPanel.hide() # O el nombre exacto de tu panel
 	$StartButton.hide()
 	start_game.emit()
 
@@ -47,4 +41,23 @@ func update_lives(lives):
 func hide_message():
 	$MessageLabel.hide()
 	$StartButton.hide()
+	
+
+
+func _ready():
+	$PauseLabel.visible = false
+	$GameOverPanel.hide()
+
+func show_pause(is_visible: bool): # Cambiamos el nombre aquí
+	$PauseLabel.visible = is_visible # Y aquí
+	
+	
+func show_game_over(final_score):
+	$GameOverPanel.show() 
+	# Agregamos "GameOverPanel/" antes del nombre
+	$GameOverPanel/MessageLabel.text = "¡FIN DEL JUEGO!"
+	$GameOverPanel/FinalScoreLabel.text = "Puntos: " + str(final_score)
+	
+	await get_tree().create_timer(2.0).timeout
+	$StartButton.show()
 	
